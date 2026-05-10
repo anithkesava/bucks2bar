@@ -92,6 +92,56 @@ function formatUSD(value) {
   }).format(value);
 }
 
+// Validate username
+function validateUsername(username) {
+  const requirements = {
+    length: username.length >= 5,
+    uppercase: /[A-Z]/.test(username),
+    number: /[0-9]/.test(username),
+    special: /[!@#$%^&*\-_]/.test(username),
+  };
+
+  const isValid =
+    requirements.length &&
+    requirements.uppercase &&
+    requirements.number &&
+    requirements.special;
+
+  return { isValid, requirements };
+}
+
+// Handle username submission
+function handleUsernameSubmit() {
+  const usernameInput = document.getElementById("username-input");
+  const errorDiv = document.getElementById("username-error");
+  const username = usernameInput.value.trim();
+
+  if (!username) {
+    errorDiv.classList.remove("d-none");
+    errorDiv.textContent = "❌ Please enter a username";
+    return;
+  }
+
+  const { isValid, requirements } = validateUsername(username);
+
+  if (!isValid) {
+    let errors = [];
+    if (!requirements.length) errors.push("at least 5 characters");
+    if (!requirements.uppercase) errors.push("1 uppercase letter");
+    if (!requirements.number) errors.push("1 number");
+    if (!requirements.special) errors.push("1 special character (!@#$%^&*-_)");
+
+    errorDiv.classList.remove("d-none");
+    errorDiv.textContent = `❌ Username must contain: ${errors.join(", ")}`;
+    return;
+  }
+
+  // Success
+  errorDiv.classList.add("d-none");
+  alert(`✅ Username "${username}" accepted!`);
+  usernameInput.value = "";
+}
+
 // Reset all data
 function resetData() {
   if (
@@ -341,6 +391,22 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeData();
   renderMonthInputs();
   updateSummaryStatistics();
+
+  // Username submit button event listener
+  const usernameSubmitBtn = document.getElementById("username-submit-btn");
+  if (usernameSubmitBtn) {
+    usernameSubmitBtn.addEventListener("click", handleUsernameSubmit);
+  }
+
+  // Username input enter key support
+  const usernameInput = document.getElementById("username-input");
+  if (usernameInput) {
+    usernameInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        handleUsernameSubmit();
+      }
+    });
+  }
 
   // Event listeners for buttons
   const exportBtn = document.getElementById("export-btn");

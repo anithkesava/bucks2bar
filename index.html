@@ -77,6 +77,12 @@
         gap: 10px;
         justify-content: center;
       }
+      .username-section {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        border-left: 4px solid #28a745;
+      }
     </style>
   </head>
   <body>
@@ -89,6 +95,32 @@
 
       <!-- Main Container -->
       <div class="container-main">
+        <!-- Username Input Section -->
+        <div class="username-section mb-4">
+          <h3 class="mb-3">Create Username</h3>
+          <div class="form-group mb-3">
+            <label for="username-input" class="form-label">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              id="username-input"
+              placeholder="Enter username"
+              aria-describedby="username-requirements"
+            />
+            <small
+              id="username-requirements"
+              class="form-text text-muted d-block mt-2"
+            >
+              Requirements: At least 5 characters, 1 uppercase letter, 1 number,
+              1 special character (!@#$%^&*-_)
+            </small>
+            <div id="username-error" class="text-danger d-none mt-2"></div>
+          </div>
+          <button class="btn btn-primary" id="username-submit-btn">
+            Submit
+          </button>
+        </div>
+
         <!-- Navigation Tabs -->
         <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
           <li class="nav-item" role="presentation">
