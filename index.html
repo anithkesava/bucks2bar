@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bucks2Bar - Income & Expense Tracker</title>
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>💰</text></svg>"
+    />
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        background-color: #f8f9fa;
+        padding-top: 20px;
+      }
+      .container-main {
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        margin-bottom: 20px;
+      }
+      .month-input-row {
+        margin-bottom: 15px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        border-left: 4px solid #0d6efd;
+      }
+      .summary-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+      }
+      .summary-item {
+        margin-bottom: 15px;
+      }
+      .summary-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+      .summary-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+      #chart-container {
+        position: relative;
+        height: 400px;
+        margin-top: 20px;
+      }
+      .nav-tabs .nav-link {
+        color: #495057;
+        border: none;
+        border-bottom: 3px solid transparent;
+      }
+      .nav-tabs .nav-link.active {
+        color: #0d6efd;
+        border-bottom: 3px solid #0d6efd;
+        background-color: transparent;
+      }
+      .footer-actions {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #dee2e6;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-lg">
+      <!-- Header -->
+      <header class="text-center mb-5">
+        <h1 class="display-4" style="color: #0d6efd">💰 Bucks2Bar</h1>
+        <p class="lead text-muted">Track your monthly income and expenses</p>
+      </header>
+
+      <!-- Main Container -->
+      <div class="container-main">
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="data-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#data-pane"
+              type="button"
+              role="tab"
+              aria-controls="data-pane"
+              aria-selected="true"
+            >
+              📊 Data
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="chart-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#chart-pane"
+              type="button"
+              role="tab"
+              aria-controls="chart-pane"
+              aria-selected="false"
+            >
+              📈 Chart
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="mainTabContent">
+          <!-- Data Tab -->
+          <div
+            class="tab-pane fade show active"
+            id="data-pane"
+            role="tabpanel"
+            aria-labelledby="data-tab"
+          >
+            <h2>Income & Expense Inputs</h2>
+            <p class="text-muted">
+              Enter your monthly income and expenses for each month (in USD).
+            </p>
+
+            <!-- Month Input Container -->
+            <div id="month-inputs-container">
+              <!-- Dynamically populated by JavaScript -->
+            </div>
+
+            <!-- Summary Statistics -->
+            <div class="summary-card">
+              <h3 style="margin-bottom: 20px">Summary Statistics</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="summary-item">
+                    <div class="summary-label">Total Income</div>
+                    <div class="summary-value" id="total-income">$0.00</div>
+                  </div>
+                  <div class="summary-item">
+                    <div class="summary-label">Average Monthly Income</div>
+                    <div class="summary-value" id="avg-income">$0.00</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="summary-item">
+                    <div class="summary-label">Total Expense</div>
+                    <div class="summary-value" id="total-expense">$0.00</div>
+                  </div>
+                  <div class="summary-item">
+                    <div class="summary-label">Average Monthly Expense</div>
+                    <div class="summary-value" id="avg-expense">$0.00</div>
+                  </div>
+                </div>
+              </div>
+              <hr
+                style="border-color: rgba(255, 255, 255, 0.3); margin: 20px 0"
+              />
+              <div class="summary-item">
+                <div class="summary-label">Total Net Income</div>
+                <div class="summary-value" id="total-net">$0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Tab -->
+          <div
+            class="tab-pane fade"
+            id="chart-pane"
+            role="tabpanel"
+            aria-labelledby="chart-tab"
+          >
+            <h2>Monthly Income vs Expenses</h2>
+            <p class="text-muted">
+              Visualization of your monthly income and expenses comparison.
+            </p>
+            <button class="btn btn-info btn-sm mb-3" id="download-chart-btn">
+              ⬇️ Download Chart as PNG
+            </button>
+            <div id="chart-container">
+              <canvas id="income-expense-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer with Action Buttons -->
+      <div class="footer-actions">
+        <button class="btn btn-success btn-lg" id="export-btn">
+          ⬇️ Export to CSV
+        </button>
+        <button class="btn btn-danger btn-lg" id="reset-btn">
+          🔄 Reset All Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Application Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
