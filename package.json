@@ -1,0 +1,26 @@
+{
+  "name": "project-name",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^27.5.1",
+    "jest-environment-jsdom": "^30.4.1"
+  },
+  "description": "",
+  "main": "jest.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anithkesava/bucks2bar.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/anithkesava/bucks2bar/issues"
+  },
+  "homepage": "https://github.com/anithkesava/bucks2bar#readme"
+}

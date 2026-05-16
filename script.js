@@ -118,6 +118,8 @@ function handleUsernameSubmit() {
 
   if (!username) {
     errorDiv.classList.remove("d-none");
+    errorDiv.classList.remove("text-success");
+    errorDiv.classList.add("text-danger");
     errorDiv.textContent = "❌ Please enter a username";
     return;
   }
@@ -132,14 +134,22 @@ function handleUsernameSubmit() {
     if (!requirements.special) errors.push("1 special character (!@#$%^&*-_)");
 
     errorDiv.classList.remove("d-none");
+    errorDiv.classList.remove("text-success");
+    errorDiv.classList.add("text-danger");
     errorDiv.textContent = `❌ Username must contain: ${errors.join(", ")}`;
     return;
   }
 
-  // Success
-  errorDiv.classList.add("d-none");
-  alert(`✅ Username "${username}" accepted!`);
-  usernameInput.value = "";
+  // Success - Display message in UI
+  errorDiv.classList.remove("d-none", "text-danger");
+  errorDiv.classList.add("text-success");
+  errorDiv.innerHTML = `✅ Username "<strong>${username}</strong>" accepted successfully!`;
+
+  // Clear input after short delay to show success message
+  setTimeout(() => {
+    usernameInput.value = "";
+    errorDiv.classList.add("d-none");
+  }, 2000);
 }
 
 // Reset all data
@@ -392,19 +402,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMonthInputs();
   updateSummaryStatistics();
 
-  // Username submit button event listener
-  const usernameSubmitBtn = document.getElementById("username-submit-btn");
-  if (usernameSubmitBtn) {
-    usernameSubmitBtn.addEventListener("click", handleUsernameSubmit);
-  }
-
-  // Username input enter key support
-  const usernameInput = document.getElementById("username-input");
-  if (usernameInput) {
-    usernameInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        handleUsernameSubmit();
-      }
+  // Username form submission
+  const usernameForm = document.getElementById("username-form");
+  if (usernameForm) {
+    usernameForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleUsernameSubmit();
     });
   }
 
